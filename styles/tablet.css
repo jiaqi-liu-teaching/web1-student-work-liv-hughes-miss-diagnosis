@@ -56,8 +56,8 @@ header nav { gap: 28px; }
     --problem-art-width: min(95vw, calc(var(--tablet-banner-height) * 2.04));
     --problem-art-height: calc(var(--problem-art-width) * .5628);
     background-image: url('../images/problem/landing-no-roof.webp'),
-        url('../images/problem/landing-edge-left.svg'),
-        url('../images/problem/landing-edge-right.svg');
+        url('../images/problem/landing-edge-left.png'),
+        url('../images/problem/landing-edge-right.png');
     background-size: var(--problem-art-width) auto, 50% var(--problem-art-height), 50% var(--problem-art-height);
     background-position: right bottom, left bottom, right bottom;
 }

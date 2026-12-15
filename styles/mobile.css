@@ -46,7 +46,7 @@ header nav a {
     width: calc(100% + 2 * var(--page-padding));
     margin: 0 0 56px calc(-1 * var(--page-padding));
     padding: 36px var(--page-padding) calc(66vw + 24px);
-    background-image: url('../images/index/landing-mobile.jpg');
+    background-image: url('../images/index/landing-mobile.webp');
     background-size: 100% auto;
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -65,7 +65,7 @@ header nav a {
 .landing p { margin: 0; }
 #problem-landing {
     padding-bottom: calc(58vw + 20px);
-    background-image: url('../images/problem/landing-mobile.jpg');
+    background-image: url('../images/problem/landing-mobile.webp');
 }
 /* Cover the source image's hairline edge at the dark section transition. */
 #problem-landing::after {
@@ -80,7 +80,7 @@ header nav a {
 }
 #change-landing {
     padding-bottom: calc(50vw + 24px);
-    background-image: url('../images/change/landing-mobile.jpg');
+    background-image: url('../images/change/landing-mobile.webp');
 }
 
 .overlooked > h2, .outcast > h2, .change-text > h2,
@@ -187,7 +187,7 @@ footer::after {
     bottom: var(--page-padding);
     width: min(50vw, 230px);
     aspect-ratio: 1544 / 800;
-    background: url('../images/shared/footer-graphic.svg') center / contain no-repeat;
+    background: url('../images/shared/footer-graphic.webp') center / contain no-repeat;
     pointer-events: none;
     z-index: -1;
 }
