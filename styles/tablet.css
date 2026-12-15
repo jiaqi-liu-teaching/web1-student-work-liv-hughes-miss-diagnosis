@@ -1,0 +1,175 @@
+/* Tablet follows the desktop composition with a shared, smaller page inset. */
+:root {
+    --page-padding: clamp(32px, 5.75vw, 64px);
+    --tablet-header-height: 64px;
+    --tablet-banner-height: clamp(480px, 53vw, 600px);
+    --section-gap: 112px;
+    --column-gap: 36px;
+}
+body { padding-inline: var(--page-padding); }
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 17px; }
+p { font-size: 15px; line-height: 1.6; }
+a { font-size: 14px; }
+
+header {
+    box-sizing: border-box;
+    width: calc(100% + 2 * var(--page-padding));
+    height: var(--tablet-header-height);
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 12px var(--page-padding);
+    background: #BF28FF;
+    border-radius: 0;
+}
+header > a.header-wordmark { font-size: 21px; }
+header a { margin-left: 0; }
+header nav { gap: 28px; }
+
+.landing {
+    width: calc(100% + 2 * var(--page-padding));
+    height: var(--tablet-banner-height);
+    aspect-ratio: auto;
+    margin: 0 0 var(--section-gap) calc(-1 * var(--page-padding));
+    background-image: url('../images/index/landing-home-fine.webp'),
+        linear-gradient(to top, #0e0d12 0 7.3vw, #fff 7.3vw 100%);
+    background-size: 100% auto, 100% 100%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-color: #fff;
+}
+.landing-text-index, .landing-text-problem, .landing-text-change {
+    background: transparent;
+}
+.landing-text-index {
+    right: var(--page-padding);
+    width: calc(43% - var(--page-padding));
+    top: 40%;
+    transform: translateY(-50%);
+}
+.landing-text-index h1 { font-size: 26px; }
+.landing p { font-size: 14px; line-height: 1.55; }
+.landing h3 { font-size: 19px; line-height: 1.25; }
+
+#problem-landing {
+    --problem-art-width: min(95vw, calc(var(--tablet-banner-height) * 2.04));
+    --problem-art-height: calc(var(--problem-art-width) * .5628);
+    background-image: url('../images/problem/landing-no-roof.webp'),
+        url('../images/problem/landing-edge-left.svg'),
+        url('../images/problem/landing-edge-right.svg');
+    background-size: var(--problem-art-width) auto, 50% var(--problem-art-height), 50% var(--problem-art-height);
+    background-position: right bottom, left bottom, right bottom;
+}
+.landing-text-problem {
+    left: var(--page-padding);
+    width: min(37%, calc(100vw - var(--problem-art-width) * .62 - var(--page-padding) - 20px));
+    top: 43%;
+    transform: translateY(-50%);
+}
+#change-landing {
+    --change-art-width: min(125vw, calc(var(--tablet-banner-height) * 2.56));
+    --change-art-height: calc(var(--change-art-width) * .4295);
+    background-image: url('../images/change/landing-expanded.webp');
+    background-size: var(--change-art-width) auto;
+    background-position: 42% calc(var(--tablet-banner-height) * .88 - var(--change-art-height) * .92);
+}
+.landing-text-change {
+    right: var(--page-padding);
+    width: 41%;
+    top: 12%;
+}
+
+.overlooked > h2, .outcast > h2, .change-text > h2,
+.advocacy > h2, .message > h2:first-child {
+    font-size: 30px;
+    margin-bottom: 28px;
+}
+.overlooked-paragraph h3, .representation-text h3,
+.outcast-text h3, .dismissed-paragraph h3,
+.change-text h3, .improving-text h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+.overlooked-flex, .representation-flex, .outcast-flex,
+.dismissed-flex, .improving-flex { gap: var(--column-gap); }
+.overlooked-text, .representation-text, .outcast-text,
+.dismissed-text, .improving-text {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+.overlooked-flex img { width: 40%; flex-shrink: 0; }
+.representation-flex img, .dismissed-flex img { width: 48%; flex-shrink: 0; }
+.outcast-flex img, .improving-flex img { width: 52%; flex-shrink: 0; }
+.representation-flex, .outcast, .dismissed-flex, .change,
+.advocacy { margin-block: var(--section-gap); }
+.outcast, .change { margin-top: 0; }
+.improving-flex { margin-block: 0; }
+.change-text > p, .message > h2:first-child { width: 80%; }
+.three-image-flex { gap: 24px; }
+.three-image-flex img { width: calc((100% - 48px) / 3); }
+
+.advocacy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+}
+.advocacy > h2 { grid-column: 1 / -1; margin-bottom: 48px; }
+.advocacy-links { width: auto; justify-content: flex-start; }
+.advocacy-links > a { display: block; }
+.advocacy-links h4 {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #BE28FF;
+    margin: 0 0 8px;
+}
+.advocacy-links h4:hover { color: #fff; }
+.advocacy-links p { margin-top: 0; }
+.partner-logo { height: 80px; margin-bottom: 20px; }
+.partner-logo img { max-width: 100%; max-height: 68px; }
+.message { margin-block: 0 72px; }
+
+.representation-flex, .dismissed-flex { margin-bottom: 72px; }
+.button-flex, .button-flex#index, .button-flex#problem-navigation,
+.button-flex#change-navigation { margin: 72px 0 20px; gap: 24px; }
+.button { padding: 11px 24px; }
+.button-flex#index > .button, .button-flex#problem-navigation > .button,
+.button-flex#change-navigation > .button { padding-inline: 24px; }
+footer {
+    min-height: 220px;
+    margin-inline: calc(-1 * var(--page-padding));
+    background-size: 58%;
+    aspect-ratio: auto;
+    height: clamp(220px, 25vw, 300px);
+}
+.footer-left { margin-left: var(--page-padding); }
+.footer-right { margin-right: var(--page-padding); }
+footer h2 { font-size: 24px; }
+footer h3 { font-size: 19px; }
+footer a { font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 760px) {
+    :root { --tablet-banner-height: 600px; --section-gap: 88px; --column-gap: 28px; }
+    header > a.header-wordmark { font-size: 18px; }
+    header nav { gap: 20px; }
+    header nav a { font-size: 12px; }
+    .landing-text-index { width: 48%; top: 12%; transform: none; }
+    .landing-text-index h1 { font-size: 24px; }
+    .landing-text-problem { width: 64%; top: 7%; transform: none; }
+    .landing-text-change {
+        width: auto;
+        left: var(--page-padding);
+        right: var(--page-padding);
+        top: 5%;
+    }
+    #change-landing {
+        --change-art-width: 135vw;
+        background-position: 42% bottom;
+    }
+    .landing-text-change p { margin-top: 16px; }
+    .outcast-flex img, .improving-flex img { width: 45%; }
+    .representation-flex img, .dismissed-flex img { width: 42%; }
+    .advocacy { column-gap: 20px; }
+    .advocacy-links p { font-size: 14px; }
+}

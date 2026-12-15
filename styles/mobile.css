@@ -1,0 +1,207 @@
+/* Phone: readable type, one-column content and one shared page inset. */
+:root {
+    --page-padding: 24px;
+    --section-gap: 96px;
+    --content-gap: 30px;
+}
+body { padding-inline: var(--page-padding); }
+h1 { font-size: 28px; line-height: 1.65; }
+h2 { font-size: 23px; line-height: 1.25; }
+h3 { font-size: 17px; line-height: 1.35; }
+h4 { font-size: 16px; line-height: 1.35; }
+p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+a { font-size: 16px; }
+body img { display: block; max-width: 100%; height: auto; }
+
+header {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: calc(100% + 2 * var(--page-padding));
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 10px var(--page-padding);
+    background: #BF28FF;
+    border-radius: 0;
+}
+header > a.header-wordmark { font-size: 14px; line-height: 1.65; flex: 0 0 auto; }
+header a { margin: 0; }
+header nav { justify-content: flex-end; gap: 16px; padding: 0; }
+header nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 12px;
+}
+
+/* The supplied phone artwork remains whole; text sits in its white upper area. */
+.landing {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    width: calc(100% + 2 * var(--page-padding));
+    margin: 0 0 56px calc(-1 * var(--page-padding));
+    padding: 36px var(--page-padding) calc(66vw + 24px);
+    background-image: url('../images/index/landing-mobile.jpg');
+    background-size: 100% auto;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-color: #fff;
+}
+.landing-text-index, .landing-text-problem, .landing-text-change {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: auto;
+    padding: 0;
+    background: transparent;
+}
+.landing h1 { margin: 0 0 18px; font-size: 24px; }
+.landing h3 { margin: 0 0 20px; }
+.landing p { margin: 0; }
+#problem-landing {
+    padding-bottom: calc(58vw + 20px);
+    background-image: url('../images/problem/landing-mobile.jpg');
+}
+/* Cover the source image's hairline edge at the dark section transition. */
+#problem-landing::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: #0E0D12;
+    pointer-events: none;
+}
+#change-landing {
+    padding-bottom: calc(50vw + 24px);
+    background-image: url('../images/change/landing-mobile.jpg');
+}
+
+.overlooked > h2, .outcast > h2, .change-text > h2,
+.advocacy > h2, .message > h2:first-child {
+    margin: 0 0 30px;
+    text-align: left;
+}
+.overlooked-flex, .outcast-flex, .improving-flex {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap);
+    margin: 0;
+}
+.representation-flex, .dismissed-flex {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--content-gap);
+    margin: var(--section-gap) 0 48px;
+}
+.overlooked-flex img, .representation-flex img, .outcast-flex img,
+.dismissed-flex img, .improving-flex img {
+    width: 100%;
+    height: auto;
+}
+.overlooked-text, .representation-text, .outcast-text,
+.dismissed-text, .improving-text { width: 100%; min-width: 0; }
+.overlooked-text > h3, .dismissed-text > h3 { margin: 0 0 28px; }
+.overlooked-paragraph h3, .representation-text h3,
+.outcast-text h3, .dismissed-paragraph h3,
+.change-text h3, .improving-text h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+.outcast, .change { margin: 0; }
+.change p { margin-bottom: 16px; }
+.change-text > p { width: 100%; }
+.three-image-flex {
+    flex-direction: column;
+    gap: var(--content-gap);
+    margin-top: 28px;
+}
+.three-image-flex img { width: 100%; }
+.improving-flex {
+    margin-top: var(--section-gap);
+    flex-direction: column-reverse;
+}
+.advocacy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    margin: var(--section-gap) 0;
+}
+.advocacy > h2 { margin-bottom: 0; }
+.advocacy-links { width: 100%; justify-content: flex-start; }
+.advocacy-links > a { display: block; }
+.partner-logo { height: 88px; margin-bottom: 20px; }
+.partner-logo img { max-width: min(230px, 100%); max-height: 80px; }
+.advocacy-links h4 { color: #BE28FF; margin: 0 0 10px; font-size: 16px; }
+.advocacy-links h4:hover { color: #fff; }
+.advocacy-links p { margin: 0; }
+.message { margin: 0 0 48px; text-align: left; }
+.message > h2:first-child { width: 100%; }
+.message > h2:not(:first-child) { font-size: 20px; margin: 28px 0 12px; }
+.message h1 { margin: 0; }
+
+.button-flex, .button-flex#index, .button-flex#problem-navigation,
+.button-flex#change-navigation { gap: 12px; margin: 48px 0 24px; }
+.button-flex > .button {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 12px 16px;
+}
+.button-flex#index > .button, .button-flex#problem-navigation > .button,
+.button-flex#change-navigation > .button { padding-inline: 16px; }
+.button-arrow { margin-left: 8px; }
+.button-arrow-left { margin-right: 8px; }
+
+footer {
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: calc(100% + 2 * var(--page-padding));
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 32px var(--page-padding);
+    position: relative;
+    isolation: isolate;
+    background-image: none;
+}
+footer::after {
+    content: "";
+    position: absolute;
+    right: var(--page-padding);
+    bottom: var(--page-padding);
+    width: min(50vw, 230px);
+    aspect-ratio: 1544 / 800;
+    background: url('../images/shared/footer-graphic.svg') center / contain no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+.footer-left, .footer-right { margin: 0; text-align: left; }
+footer h2 { font-size: 18px; margin: 0 0 10px; }
+footer h3 { font-size: 15px; margin: 0 0 10px; }
+footer a { display: inline-block; font-size: 12px; line-height: 1.9; }
+
+@media (max-width: 360px) {
+    :root { --page-padding: 20px; }
+    h2 { font-size: 22px; }
+    .landing h1 { font-size: 23px; }
+    header > a.header-wordmark { font-size: 12px; }
+    header nav { gap: 10px; }
+}
+
+h1, h2, h3, h4 { scroll-margin-top: 84px; }
