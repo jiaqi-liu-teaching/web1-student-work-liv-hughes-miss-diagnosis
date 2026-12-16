@@ -1,5 +1,6 @@
 /* Phone: readable type, one-column content and one shared page inset. */
 :root {
+    --mobile-header-height: 64px;
     --page-padding: 24px;
     --section-gap: 96px;
     --content-gap: 30px;
@@ -15,6 +16,7 @@ a { font-size: 16px; }
 body img { display: block; max-width: 100%; height: auto; }
 
 header {
+    height: var(--mobile-header-height);
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
@@ -40,8 +42,11 @@ header nav a {
 /* The supplied phone artwork remains whole; text sits in its white upper area. */
 .landing {
     box-sizing: border-box;
+    display: grid;
+    align-items: center;
     height: auto;
-    min-height: 0;
+    min-height: calc(100vh - var(--mobile-header-height));
+    min-height: calc(100dvh - var(--mobile-header-height));
     aspect-ratio: auto;
     width: calc(100% + 2 * var(--page-padding));
     margin: 0 0 56px calc(-1 * var(--page-padding));
@@ -81,6 +86,12 @@ header nav a {
 #change-landing {
     padding-bottom: calc(50vw + 24px);
     background-image: url('../images/change/landing-mobile.webp');
+}
+
+@media (max-height: 620px) {
+    .landing { padding-top: 12px; }
+    .landing h3 { font-size: 16px; margin-bottom: 12px; }
+    .landing p { line-height: 1.35; }
 }
 
 .overlooked > h2, .outcast > h2, .change-text > h2,
