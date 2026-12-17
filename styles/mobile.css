@@ -39,23 +39,28 @@ header nav a {
     font-size: 12px;
 }
 
-/* The supplied phone artwork remains whole; text sits in its white upper area. */
+/* The wide originals include the feet, doorway and chair bases missing
+   from the phone exports. Fit the illustrated area, excluding blank paper. */
 .landing {
+    --screen: 100vh;
+    --art-width: min(148vw, max(100vw, calc((var(--screen) - 265px) * 2.32)));
+    --art-space: calc(var(--art-width) * .43);
     box-sizing: border-box;
     display: grid;
     align-items: center;
     height: auto;
-    min-height: calc(100vh - var(--mobile-header-height));
-    min-height: calc(100dvh - var(--mobile-header-height));
+    min-height: calc(var(--screen) - var(--mobile-header-height));
     aspect-ratio: auto;
     width: calc(100% + 2 * var(--page-padding));
     margin: 0 0 56px calc(-1 * var(--page-padding));
-    padding: 36px var(--page-padding) calc(66vw + 24px);
-    background-image: url('../images/index/landing-mobile.webp');
-    background-size: 100% auto;
-    background-position: center bottom;
+    padding: 24px var(--page-padding) calc(var(--art-space) + 16px);
+    background-size: var(--art-width) auto;
+    background-position: left bottom;
     background-repeat: no-repeat;
     background-color: #fff;
+}
+@supports (height: 100dvh) {
+    .landing { --screen: 100dvh; }
 }
 .landing-text-index, .landing-text-problem, .landing-text-change {
     position: relative;
@@ -69,23 +74,14 @@ header nav a {
 .landing h3 { margin: 0 0 20px; }
 .landing p { margin: 0; }
 #problem-landing {
-    padding-bottom: calc(58vw + 20px);
-    background-image: url('../images/problem/landing-mobile.webp');
-}
-/* Cover the source image's hairline edge at the dark section transition. */
-#problem-landing::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 3px;
-    background: #0E0D12;
-    pointer-events: none;
+    --art-width: min(145vw, max(100vw, calc((var(--screen) - 370px) * 2.38)));
+    --art-space: calc(var(--art-width) * .42);
+    background-position: right bottom;
 }
 #change-landing {
-    padding-bottom: calc(50vw + 24px);
-    background-image: url('../images/change/landing-mobile.webp');
+    --art-width: min(174vw, max(100vw, calc((var(--screen) - 440px) * 3.44)));
+    --art-space: calc(var(--art-width) * .29);
+    background-position: 14% bottom;
 }
 
 @media (max-height: 620px) {
